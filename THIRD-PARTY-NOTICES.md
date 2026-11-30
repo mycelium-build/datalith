@@ -6656,6 +6656,7 @@ Used by:
 
 - `@oxc-project/types` 0.156.0
 - `@oxc-project/types` 0.159.0
+- `@oxc-project/types` 0.160.0
 
 ```
 MIT License
