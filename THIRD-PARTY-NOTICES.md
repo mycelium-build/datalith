@@ -985,7 +985,7 @@ Apache License
 
 Used by:
 
-- `source-map-js` 1.2.2
+- `source-map-js` 1.3.0
 
 ```
 Copyright (c) 2009-2011, Mozilla Foundation and contributors
@@ -6231,7 +6231,6 @@ Used by:
 - `@astrojs/markdown-satteri` 0.4.9
 - `@astrojs/mdx` 8.1.5
 - `@astrojs/prism` 4.1.2
-- `@astrojs/runtime` 0.1.1
 - `@astrojs/runtime` 0.1.2
 - `@astrojs/sitemap` 3.7.4
 - `@astrojs/telemetry` 3.4.2
@@ -6840,7 +6839,7 @@ SOFTWARE.
 
 Used by:
 
-- `vitefu` 1.1.3
+- `vitefu` 1.1.4
 
 ```
 MIT License
