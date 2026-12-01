@@ -4915,7 +4915,7 @@ limitations under the License.
 
 Used by:
 
-- `sharp` 0.35.5
+- `sharp` 0.35.6
 
 ```
 Apache License
