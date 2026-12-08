@@ -1719,7 +1719,7 @@ software or this license, under any kind of legal claim.***
 
 Used by:
 
-- `marked` 18.3.0
+- `marked` 18.4.0
 
 ```
 # License information
@@ -6992,7 +6992,7 @@ SOFTWARE.
 
 Used by:
 
-- `valibot` 1.5.0
+- `valibot` 1.6.0
 
 ```
 MIT License
