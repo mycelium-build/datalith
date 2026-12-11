@@ -775,7 +775,7 @@ edit it by hand.
 
 Used by:
 
-- `dompurify` 3.5.0
+- `dompurify` 3.5.1
 
 ```
 Apache License
@@ -5462,7 +5462,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 Used by:
 
-- `devalue` 6.0.3
+- `devalue` 6.0.4
 
 ```
 Copyright (c) 2018-19 [these people](https://github.com/rich-harris/devalue/graphs/contributors)
@@ -6227,15 +6227,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - `@astrojs/internal-helpers` 0.13.2
+- `@astrojs/internal-helpers` 0.13.3
 - `@astrojs/markdown-satteri` 0.4.10
 - `@astrojs/markdown-satteri` 0.4.9
 - `@astrojs/mdx` 8.1.5
 - `@astrojs/prism` 4.1.2
-- `@astrojs/runtime` 0.1.2
+- `@astrojs/runtime` 0.1.3
 - `@astrojs/sitemap` 3.7.4
 - `@astrojs/telemetry` 3.4.2
-- `@astrojs/vite-plugin-astro` 0.1.3
-- `astro` 7.4.13
+- `@astrojs/vite-plugin-astro` 0.1.4
+- `astro` 7.4.14
 
 ```
 MIT License
@@ -6528,7 +6529,7 @@ SOFTWARE.
 
 Used by:
 
-- `tinyexec` 1.3.1
+- `tinyexec` 1.5.1
 
 ```
 MIT License
@@ -6618,7 +6619,6 @@ SOFTWARE.
 
 Used by:
 
-- `rolldown` 1.2.19
 - `rolldown` 1.3.4
 
 ```
@@ -6653,7 +6653,6 @@ The licenses of externally maintained libraries from which parts of the Software
 
 Used by:
 
-- `@oxc-project/types` 0.156.0
 - `@oxc-project/types` 0.159.0
 - `@oxc-project/types` 0.160.0
 
@@ -6962,7 +6961,7 @@ SOFTWARE.
 
 Used by:
 
-- `@rolldown/pluginutils` 1.1.0
+- `@rolldown/pluginutils` 1.1.1
 
 ```
 MIT License
@@ -7468,7 +7467,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `es-module-lexer` 3.0.4
+- `es-module-lexer` 3.0.5
 
 ```
 MIT License
