@@ -7,7 +7,7 @@ type FileNode = { kind: "file"; name: string; route: string }
 type FolderNode = { kind: "folder"; name: string; children: Node[] }
 type Node = FolderNode | FileNode
 
-const rootPrefix = "/docs/vault/"
+const rootPrefix = "/docs/chest/"
 const root: FolderNode = { kind: "folder", name: "", children: [] }
 
 const sorted = [...bases.rows].sort((a, b) => a.route.localeCompare(b.route))
@@ -58,7 +58,7 @@ const flatten = (folder: FolderNode, depth: number, path: string[]): FlatRow[] =
 const rows = flatten(root, 0, [])
 ---
 
-<nav class="file-tree" data-file-tree aria-label="The Docs Vault, a folder of open files">
+<nav class="file-tree" data-file-tree aria-label="The Docs Chest, a folder of open files">
     <ul>
         {rows.map((row) => (
             <li

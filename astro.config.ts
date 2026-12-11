@@ -40,11 +40,11 @@ export default defineConfig({
             sidebar: [
                 {
                     label: "Datalith documentation",
-                    items: [{ autogenerate: { directory: "vault" } }],
+                    items: [{ autogenerate: { directory: "chest" } }],
                 },
                 {
                     label: "Preview documentation",
-                    items: [{ autogenerate: { directory: "preview/vault" } }],
+                    items: [{ autogenerate: { directory: "preview/chest" } }],
                 },
             ],
         }),

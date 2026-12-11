@@ -1,0 +1,23 @@
+---
+// Sends a documentation URL from before Datalith named chests (`/docs/vault/…`) to its new address.
+interface Props {
+    target: string
+}
+const { target } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content={`0;url=${target}`} />
+        <link rel="canonical" href={target} />
+        <meta name="robots" content="noindex" />
+        <title>Datalith documentation</title>
+    </head>
+    <body>
+        <script is:inline define:vars={{ target }}>
+            window.location.replace(target)
+        </script>
+    </body>
+</html>

@@ -10,9 +10,9 @@ afterEach(() => {
 
 describe("resolveLocalSource", () => {
     it("returns the DATALITH_SOURCE_DIR path when set outside CI", () => {
-        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-vault")
+        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-chest")
         vi.stubEnv("CI", undefined)
-        expect(resolveLocalSource()).toBe(path.resolve("/tmp/datalith-vault"))
+        expect(resolveLocalSource()).toBe(path.resolve("/tmp/datalith-chest"))
     })
 
     it("returns undefined when DATALITH_SOURCE_DIR is unset", () => {
@@ -21,7 +21,7 @@ describe("resolveLocalSource", () => {
     })
 
     it("throws when DATALITH_SOURCE_DIR is set in CI", () => {
-        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-vault")
+        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-chest")
         vi.stubEnv("CI", "true")
         expect(() => resolveLocalSource()).toThrow(/DATALITH_SOURCE_DIR/)
     })
@@ -29,10 +29,10 @@ describe("resolveLocalSource", () => {
 
 describe("resolveDatalithSource", () => {
     it("uses the local source when DATALITH_SOURCE_DIR is set outside CI", async () => {
-        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-vault")
+        vi.stubEnv("DATALITH_SOURCE_DIR", "/tmp/datalith-chest")
         vi.stubEnv("DATALITH_READ_TOKEN", undefined)
         vi.stubEnv("CI", undefined)
         const source = await resolveDatalithSource()
-        expect(source.root).toBe(path.resolve("/tmp/datalith-vault"))
+        expect(source.root).toBe(path.resolve("/tmp/datalith-chest"))
     })
 })

@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -37,7 +37,7 @@ function categoryFromFrontmatter(frontmatter: string): string {
     return value.replace(/^["']|["']$/g, "")
 }
 
-/** `channelPath` is "vault" for Stable and "preview/vault" for Preview. */
+/** `channelPath` is "chest" for Stable and "preview/chest" for Preview. */
 function routeFor(relativePath: string, channelPath: string): string {
     const withoutExtension = relativePath.replace(/\.md$/i, "")
     return `docs/${channelPath}/${withoutExtension
@@ -178,25 +178,38 @@ function addStarlightFrontmatter(
     return `---\n${fields}\ntitle: ${JSON.stringify(title)}\nslug: ${route}\n---\n\n${demoteHeadings(body.trimStart())}`
 }
 
-/** Import one release vault; Preview lives under /docs/preview/ and only Stable feeds the homepage graph, search and bases. */
-export async function importVault(
+async function isDirectory(directory: string): Promise<boolean> {
+    return (await stat(directory).catch(() => null))?.isDirectory() ?? false
+}
+
+/** Import one release chest; Preview lives under /docs/preview/ and only Stable feeds the homepage graph, search and bases. */
+export async function importChest(
     sourceRoot: string,
     channel: "stable" | "preview",
     tag: string,
     outputRoot: string,
     repository: string,
 ): Promise<void> {
-    const channelPath = channel === "stable" ? "vault" : "preview/vault"
-    const sourceVault = path.join(sourceRoot, "docs", "vault")
-    const destinationVault = path.join(outputRoot, "src", "content", "docs", channelPath)
-    const sourceUrl = `https://github.com/${repository}/blob/${encodeURIComponent(tag)}/docs/vault`
+    const channelPath = channel === "stable" ? "chest" : "preview/chest"
+    // Releases tagged before Datalith named chests keep their documentation in docs/vault.
+    const sourceFolder = (await isDirectory(path.join(sourceRoot, "docs", "chest")))
+        ? "chest"
+        : "vault"
+    const sourceChest = path.join(sourceRoot, "docs", sourceFolder)
+    const destinationChest = path.join(outputRoot, "src", "content", "docs", channelPath)
+    const sourceUrl = `https://github.com/${repository}/blob/${encodeURIComponent(tag)}/docs/${sourceFolder}`
 
     const markdownFiles: string[] = []
-    await collectMarkdown(sourceVault, markdownFiles)
+    await collectMarkdown(sourceChest, markdownFiles)
     if (!markdownFiles.length) throw new Error(`No Markdown documentation found for ${tag}`)
     const index = buildDocumentIndex(markdownFiles, channelPath, sourceUrl)
-    await rm(destinationVault, { recursive: true, force: true })
-    await mkdir(destinationVault, { recursive: true })
+    await rm(destinationChest, { recursive: true, force: true })
+    // Output of a sync from before the rename, which would otherwise still be built.
+    await rm(path.join(outputRoot, "src", "content", "docs", "vault"), {
+        recursive: true,
+        force: true,
+    })
+    await mkdir(destinationChest, { recursive: true })
 
     const edges = new Set<string>()
     const baseRows: Array<{ name: string; path: string; category: string; route: string }> = []
@@ -209,8 +222,8 @@ export async function importVault(
     }> = []
 
     for (const relativePath of markdownFiles) {
-        const sourcePath = path.join(sourceVault, relativePath)
-        const destinationPath = path.join(destinationVault, relativePath)
+        const sourcePath = path.join(sourceChest, relativePath)
+        const destinationPath = path.join(destinationChest, relativePath)
         const original = await readFile(sourcePath, "utf8")
         const rewritten = rewriteWikiLinks(original, relativePath, index, edges)
         const document = addStarlightFrontmatter(rewritten, relativePath, channelPath)
@@ -286,7 +299,7 @@ async function main(): Promise<void> {
         const tag = tags[channel]
         if (!tag) continue
         const { root } = await resolveTagSource(tag)
-        await importVault(root, channel, tag, siteRoot, repository)
+        await importChest(root, channel, tag, siteRoot, repository)
     }
 }
 

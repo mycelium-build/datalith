@@ -17,14 +17,14 @@ import TodoWidget from "../components/TodoWidget.astro"
 import stars from "../data/stars.json"
 
 const baseUrl = import.meta.env.BASE_URL
-const docsUrl = `${baseUrl.replace(/\/$/, "")}/docs/vault/welcome/`
+const docsUrl = `${baseUrl.replace(/\/$/, "")}/docs/chest/welcome/`
 const githubUrl = "https://github.com/mycelium-build/datalith-app"
 const starCount = Number(stars.stargazersCount ?? 0)
 ---
 
 <SiteLayout
     title="Datalith · From pixels to knowledge"
-    description="Datalith is a fast, local-first Vault for notes, tasks and linked ideas. Search, visualize, and keep them in a private encyclopedia that lasts."
+    description="Datalith is a fast, local-first Chest for notes, tasks and linked ideas. Search, visualize, and keep them in a private encyclopedia that lasts."
 >
     <section class="hero" aria-label="Datalith">
         <HeroScene />
@@ -37,7 +37,7 @@ const starCount = Number(stars.stargazersCount ?? 0)
                     <em>knowledge.</em>
                 </h1>
                 <p class="hero-sub">
-                    A local-first Vault where notes, links, and tasks sharpen into a monolith that
+                    A local-first Chest where notes, links, and tasks sharpen into a monolith that
                     lasts.
                 </p>
                 <div class="hero-actions">
@@ -108,7 +108,7 @@ const starCount = Number(stars.stargazersCount ?? 0)
                     <div>
                         <h2 class="display">Instant, every time</h2>
                         <p>
-                            Opens in a blink, even on Vaults of 10k+ notes.
+                            Opens in a blink, even on Chests of 10k+ notes.
                             <br />
                             So reading and writing never wait on you.
                         </p>
@@ -144,7 +144,7 @@ const starCount = Number(stars.stargazersCount ?? 0)
                     <div>
                         <h2 class="display">Local first</h2>
                         <p>
-                            Your Vault is a folder you own, with open format files that outlive
+                            Your Chest is a folder you own, with open format files that outlive
                             apps.
                             <br />
                             Your encyclopedia can never be taken from you.
@@ -192,7 +192,7 @@ const starCount = Number(stars.stargazersCount ?? 0)
                     <div>
                         <h2 class="display">Your notes, as databases</h2>
                         <p>
-                            A .base file queries your Vault and renders it as a table, a list, a
+                            A .base file queries your Chest and renders it as a table, a list, a
                             cards, or a graph.
                         </p>
                     </div>
@@ -231,7 +231,7 @@ const starCount = Number(stars.stargazersCount ?? 0)
         <div class="section-heading">
             <p class="eyebrow">A closer look</p>
             <h2 class="display" id="screenshots-heading">
-                See it in your Vault.
+                See it in your Chest.
             </h2>
             <p>Notes, search, Bases and tasks, all from the same folder of plain files.</p>
         </div>
