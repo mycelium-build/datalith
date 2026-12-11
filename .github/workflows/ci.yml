@@ -5,6 +5,10 @@ on:
     push:
         branches:
             - main
+    # The merge queue tests each group of pull requests merged onto the latest main before main moves.
+    merge_group:
+        types:
+            - checks_requested
 
 permissions:
     contents: read
@@ -35,15 +39,19 @@ jobs:
               env:
                   EVENT: ${{ github.event_name }}
                   BEFORE: ${{ github.event.before }}
+                  QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
               run: |
                   if [ "$EVENT" = pull_request ]; then
                       # The checkout is the merge of the pull request into its base: parent 1 is the base.
                       scripts/ci/changes.sh ci HEAD^1 HEAD
+                  elif [ "$EVENT" = merge_group ]; then
+                      # A merge queue group builds on the main it names.
+                      scripts/ci/changes.sh ci "$QUEUE_BASE" HEAD
                   else
                       scripts/ci/changes.sh ci "$BEFORE" HEAD
                   fi
 
-    # On main, skip the checks when the pull request that was just merged already verified this tree.
+    # On main, skip the checks when the merge queue (or the pull request merged outside it) already verified this tree.
     reuse:
         if: github.event_name == 'push'
         runs-on: ubuntu-latest
