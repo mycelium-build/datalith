@@ -1863,7 +1863,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `@voidzero-dev/vite-plus-core` 8.3.8001
+- `@voidzero-dev/vite-plus-core` 8.4.0
 
 ```
 # Vite-Plus core license
@@ -2314,6 +2314,33 @@ Repository: https://github.com/vitejs/vite
 > > The MIT License (MIT)
 > >
 > > Copyright (c) EGOIST <0x142857@gmail.com> (https://github.com/egoist)
+> >
+> > Permission is hereby granted, free of charge, to any person obtaining a copy
+> > of this software and associated documentation files (the "Software"), to deal
+> > in the Software without restriction, including without limitation the rights
+> > to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> > copies of the Software, and to permit persons to whom the Software is
+> > furnished to do so, subject to the following conditions:
+> >
+> > The above copyright notice and this permission notice shall be included in
+> > all copies or substantial portions of the Software.
+> >
+> > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> > IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> > FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> > THE SOFTWARE.
+> >
+> > ---
+> >
+> > src/mri.ts is forked from mri (https://github.com/lukeed/mri),
+> > distributed under the following license:
+> >
+> > The MIT License (MIT)
+> >
+> > Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 > >
 > > Permission is hereby granted, free of charge, to any person obtaining a copy
 > > of this software and associated documentation files (the "Software"), to deal
@@ -5931,12 +5958,10 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 Used by:
 
 - `@pagefind/default-ui` 1.6.0
-- `@yuku-toolchain/types` 0.19.0
 - `am-i-vibing` 0.5.0
 - `pagefind` 1.6.0
 - `process-ancestry` 0.1.0
-- `yuku-core` 0.19.0
-- `yuku-parser` 0.19.0
+- `yuku` 0.29.0
 
 ```
 MIT
@@ -6076,7 +6101,7 @@ Used by:
 - `@babel/helper-string-parser` 7.29.14
 - `@babel/helper-validator-identifier` 7.29.7
 - `@babel/types` 7.29.14
-- `@oxc-project/runtime` 0.159.0
+- `@oxc-project/runtime` 0.161.0
 
 ```
 MIT License
@@ -6653,8 +6678,8 @@ The licenses of externally maintained libraries from which parts of the Software
 
 Used by:
 
-- `@oxc-project/types` 0.159.0
 - `@oxc-project/types` 0.160.0
+- `@oxc-project/types` 0.161.0
 
 ```
 MIT License
@@ -7944,7 +7969,7 @@ SOFTWARE.
 
 Used by:
 
-- `postcss` 8.5.32
+- `postcss` 8.5.34
 
 ```
 The MIT License (MIT)
