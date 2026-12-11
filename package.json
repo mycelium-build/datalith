@@ -39,7 +39,7 @@
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
-        "@astrojs/compiler-rs": "^0.5.2",
+        "@astrojs/compiler-rs": "^0.6.0",
         "@types/d3-drag": "^3.0.7",
         "@types/d3-force": "^3.0.10",
         "@types/d3-selection": "^3.0.12",
