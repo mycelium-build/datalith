@@ -1,7 +1,8 @@
 name: Dependency audit
 
 # Advisories depend on the date, not on a commit: check them once a day on main
-# instead of on every pull request, and open an issue when production dependencies are affected.
+# instead of on every pull request. One issue tracks the advisories: opened on the first failing day,
+# commented on later failing days, closed once main passes again.
 
 on:
     schedule:
@@ -30,6 +31,18 @@ jobs:
                   set +e
                   npm audit --omit=dev --audit-level=low 2>&1 | tee audit.txt
                   echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+            - name: Close the issue
+              if: steps.audit.outputs.status == '0'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TITLE: Security advisories in production dependencies
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+              run: |
+                  number="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')"
+                  if [ -n "$number" ]; then
+                      gh issue close "$number" --reason completed --comment "\`npm audit --omit=dev\` passes on main again: $RUN_URL"
+                  fi
 
             - name: Open or update the issue
               if: steps.audit.outputs.status != '0'
