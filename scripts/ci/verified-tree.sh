@@ -17,6 +17,16 @@ emit() {
 }
 reason() { echo "::notice title=Full CI::$*" >&2; emit false; }
 
+# The merge queue moves main to the very commit it tested: a successful merge_group run of this
+# workflow on that commit verified it.
+queued=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&event=merge_group&status=success&per_page=100" \
+    --jq '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml")] | length') \
+    || reason "cannot list merge queue runs of $SHA"
+if [ "$queued" -gt 0 ]; then
+    echo "Commit $SHA was verified in the merge queue" >&2
+    emit true
+fi
+
 commit=$(gh api "repos/$REPO/commits/$SHA") || reason "cannot read commit $SHA"
 tree=$(jq -r '.commit.tree.sha' <<<"$commit")
 parent=$(jq -r '.parents[0].sha // empty' <<<"$commit")
