@@ -55,7 +55,16 @@
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vitest": "5.1.2"
+        "vitest": "5.1.2",
+        "css-what": "^8.1.0",
+        "tar": "^8.1.7",
+        "glob": "^14.0.7",
+        "@npmcli/arborist": {
+            "minimatch": "^11.0.10"
+        },
+        "policygen": {
+            "i18next": "^26.3.4"
+        }
     },
     "devEngines": {
         "runtime": {

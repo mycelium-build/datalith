@@ -5510,7 +5510,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - `css-select` 6.0.0
-- `css-what` 7.0.0
+- `css-what` 8.1.0
 - `domelementtype` 2.3.0
 - `domhandler` 5.0.3
 - `domutils` 3.2.2
