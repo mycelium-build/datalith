@@ -1,0 +1,10 @@
+---
+import LegacyDocsRedirect from "../../../components/LegacyDocsRedirect.astro"
+import { legacyDocsPaths } from "../../../lib/legacy-docs"
+
+export const getStaticPaths = () => legacyDocsPaths("docs/")
+
+const { target } = Astro.props
+---
+
+<LegacyDocsRedirect target={target} />

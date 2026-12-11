@@ -4,7 +4,7 @@ import path from "node:path"
 
 import { afterEach, expect, it } from "vite-plus/test"
 
-import { importVault } from "../scripts/sync-docs.ts"
+import { importChest } from "../scripts/sync-docs.ts"
 
 const roots: string[] = []
 afterEach(async () => {
@@ -12,28 +12,42 @@ afterEach(async () => {
 })
 
 it("isolates links and slugs by channel, preserving the stable homepage indexes", async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), "docs-vault-test-"))
+    const root = await mkdtemp(path.join(os.tmpdir(), "docs-chest-test-"))
     roots.push(root)
-    await mkdir(path.join(root, "docs/vault"), { recursive: true })
+    await mkdir(path.join(root, "docs/chest"), { recursive: true })
     await writeFile(
-        path.join(root, "docs/vault/Welcome.md"),
+        path.join(root, "docs/chest/Welcome.md"),
         "---\nslug: old-route\n---\n# Welcome\n[[Other Page]] [[Missing]] `[[Other Page]]`\n",
     )
-    await writeFile(path.join(root, "docs/vault/Other Page.md"), "# Other\n[[Welcome]]")
-    await importVault(root, "stable", "v1.0.0", root, "owner/repo")
-    const stable = await readFile(path.join(root, "src/content/docs/vault/Welcome.md"), "utf8")
+    await writeFile(path.join(root, "docs/chest/Other Page.md"), "# Other\n[[Welcome]]")
+    await importChest(root, "stable", "v1.0.0", root, "owner/repo")
+    const stable = await readFile(path.join(root, "src/content/docs/chest/Welcome.md"), "utf8")
     const stableIndex = await readFile(path.join(root, "src/data/search.json"), "utf8")
-    await importVault(root, "preview", "v2.0.0-rc.1", root, "owner/repo")
+    await importChest(root, "preview", "v2.0.0-rc.1", root, "owner/repo")
     const preview = await readFile(
-        path.join(root, "src/content/docs/preview/vault/Welcome.md"),
+        path.join(root, "src/content/docs/preview/chest/Welcome.md"),
         "utf8",
     )
-    expect(stable).toContain("slug: docs/vault/welcome")
-    expect(stableIndex).toContain('"route": "/docs/vault/welcome/"')
-    expect(preview).toContain("slug: docs/preview/vault/welcome")
+    expect(stable).toContain("slug: docs/chest/welcome")
+    expect(stableIndex).toContain('"route": "/docs/chest/welcome/"')
+    expect(preview).toContain("slug: docs/preview/chest/welcome")
     expect(preview).not.toContain("old-route")
     expect(preview).toContain("[Other Page](../other%20page/)")
-    expect(preview).toContain("https://github.com/owner/repo/blob/v2.0.0-rc.1/docs/vault/Missing")
+    expect(preview).toContain("https://github.com/owner/repo/blob/v2.0.0-rc.1/docs/chest/Missing")
     expect(preview).toContain("`[[Other Page]]`")
     expect(await readFile(path.join(root, "src/data/search.json"), "utf8")).toBe(stableIndex)
+})
+
+it("imports releases tagged before chests were named from docs/vault", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "docs-legacy-test-"))
+    roots.push(root)
+    await mkdir(path.join(root, "docs/vault"), { recursive: true })
+    await writeFile(path.join(root, "docs/vault/Welcome.md"), "# Welcome\n[[Missing]]\n")
+    await mkdir(path.join(root, "src/content/docs/vault"), { recursive: true })
+    await writeFile(path.join(root, "src/content/docs/vault/Stale.md"), "# Stale\n")
+    await importChest(root, "stable", "v1.0.0", root, "owner/repo")
+    const stable = await readFile(path.join(root, "src/content/docs/chest/Welcome.md"), "utf8")
+    expect(stable).toContain("slug: docs/chest/welcome")
+    expect(stable).toContain("https://github.com/owner/repo/blob/v1.0.0/docs/vault/Missing")
+    await expect(readFile(path.join(root, "src/content/docs/vault/Stale.md"))).rejects.toThrow()
 })

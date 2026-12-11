@@ -31,7 +31,7 @@ After a website fix reaches `main` and CI passes, start a new run so it uses the
 gh workflow run deploy.yml --repo mycelium-build/datalith --ref main -f source_ref=v0.2.0-rc.1
 ```
 
-Re-running an old failed run would reuse its old website revision. Wait for the new Pages deployment to succeed, then verify `/`, `/docs/vault/welcome/`, `/docs/preview/vault/welcome/` (when an RC newer than Stable exists), `/datalith.png`, and `/datalith-preview.png`, plus the Preview download links.
+Re-running an old failed run would reuse its old website revision. Wait for the new Pages deployment to succeed, then verify `/`, `/docs/chest/welcome/`, `/docs/preview/chest/welcome/` (when an RC newer than Stable exists), `/datalith.png`, and `/datalith-preview.png`, plus the Preview download links.
 
 ## Build requirements
 

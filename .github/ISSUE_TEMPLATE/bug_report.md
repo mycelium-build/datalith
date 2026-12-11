@@ -23,7 +23,7 @@ If applicable, paste the full browser console or network error. Remove any token
 
 **Environment**
 
-- Page or route: [e.g. homepage, `/docs/vault/welcome/`]
+- Page or route: [e.g. homepage, `/docs/chest/welcome/`]
 - Browser and version: [e.g. Firefox 128]
 - OS and version: [e.g. macOS 15, Windows 11, Ubuntu 24.04]
 - Site URL or commit: [e.g. production site or local branch]

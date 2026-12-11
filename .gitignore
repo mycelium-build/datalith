@@ -4,6 +4,8 @@ dist/
 .astro/
 
 # Imported from the Datalith repository during the build.
+src/content/docs/chest/
+# Written by syncs from before the chest rename.
 src/content/docs/vault/
 src/content/docs/preview/
 src/data/releases.json

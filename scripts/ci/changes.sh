@@ -12,7 +12,7 @@ set -uo pipefail
 
 # Files that neither the build, nor the checks, nor the tests read (see `ci_excluded`).
 # `scripts/hooks/` (prek) and `scripts/renovate-post-upgrade.sh` (Renovate) only run on developer machines and in Renovate.
-# `docs/` holds the repository's own notes: sync-docs reads docs/vault of *datalith-app*, not this
+# `docs/` holds the repository's own notes: sync-docs reads docs/chest of *datalith-app*, not this
 # repository. `.github/` is only read by GitHub itself, except ci.yml, which defines the checks.
 ci_excluded() {
     case "$1" in
