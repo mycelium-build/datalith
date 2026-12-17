@@ -7618,7 +7618,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Used by:
 
-- `i18next` 27.2.10
+- `i18next` 27.2.12
 
 ```
 The MIT License (MIT)
