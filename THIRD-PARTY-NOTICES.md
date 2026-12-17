@@ -5501,6 +5501,22 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+### Copyright (c) 2023-2025 [these people](https://github.com/sveltejs/esrap/grap...
+
+Used by:
+
+- `esrap` 2.4.2
+
+```
+Copyright (c) 2023-2025 [these people](https://github.com/sveltejs/esrap/graphs/contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ### Copyright (c) Ben Briggs <beneb.info@gmail.com> (http://beneb.info)
 
 Used by:
@@ -6192,7 +6208,7 @@ SOFTWARE.
 
 Used by:
 
-- `package-manager-detector` 1.9.0
+- `package-manager-detector` 1.10.0
 
 ```
 MIT License
@@ -6252,16 +6268,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - `@astrojs/internal-helpers` 0.13.2
-- `@astrojs/internal-helpers` 0.13.3
-- `@astrojs/markdown-satteri` 0.4.10
+- `@astrojs/internal-helpers` 0.14.0
 - `@astrojs/markdown-satteri` 0.4.9
+- `@astrojs/markdown-satteri` 0.5.0
 - `@astrojs/mdx` 8.1.5
 - `@astrojs/prism` 4.1.2
-- `@astrojs/runtime` 0.1.3
+- `@astrojs/runtime` 0.1.4
 - `@astrojs/sitemap` 3.7.4
 - `@astrojs/telemetry` 3.4.2
-- `@astrojs/vite-plugin-astro` 0.1.4
-- `astro` 7.4.14
+- `@astrojs/vite-plugin-astro` 0.1.6
+- `astro` 7.5.1
 
 ```
 MIT License
@@ -6329,14 +6345,14 @@ SOFTWARE.
 
 Used by:
 
-- `@shikijs/core` 4.6.0
-- `@shikijs/engine-javascript` 4.6.0
-- `@shikijs/engine-oniguruma` 4.6.0
-- `@shikijs/langs` 4.6.0
-- `@shikijs/primitive` 4.6.0
-- `@shikijs/themes` 4.6.0
-- `@shikijs/types` 4.6.0
-- `shiki` 4.6.0
+- `@shikijs/core` 4.6.1
+- `@shikijs/engine-javascript` 4.6.1
+- `@shikijs/engine-oniguruma` 4.6.1
+- `@shikijs/langs` 4.6.1
+- `@shikijs/primitive` 4.6.1
+- `@shikijs/themes` 4.6.1
+- `@shikijs/types` 4.6.1
+- `shiki` 4.6.1
 
 ```
 MIT License
@@ -6644,7 +6660,7 @@ SOFTWARE.
 
 Used by:
 
-- `rolldown` 1.3.4
+- `rolldown` 1.4.0
 
 ```
 MIT License
@@ -6678,7 +6694,6 @@ The licenses of externally maintained libraries from which parts of the Software
 
 Used by:
 
-- `@oxc-project/types` 0.160.0
 - `@oxc-project/types` 0.161.0
 
 ```
@@ -6955,8 +6970,8 @@ SOFTWARE.
 
 Used by:
 
-- `@astrojs/compiler-binding` 0.5.3
-- `@astrojs/compiler-rs` 0.5.3
+- `@astrojs/compiler-binding` 0.6.0
+- `@astrojs/compiler-rs` 0.6.0
 
 ```
 MIT License
@@ -6986,7 +7001,7 @@ SOFTWARE.
 
 Used by:
 
-- `@rolldown/pluginutils` 1.1.1
+- `@rolldown/pluginutils` 1.1.2
 
 ```
 MIT License
@@ -7034,7 +7049,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `get-tsconfig` 5.0.0-beta.6
+- `get-tsconfig` 5.0.0-beta.7
 - `resolve-pkg-maps` 1.0.0
 
 ```
