@@ -1232,13 +1232,13 @@ Apache License
 Used by:
 
 - `@types/debug` 4.1.13
-- `@types/estree` 1.0.10
+- `@types/estree` 1.0.11
 - `@types/estree-jsx` 1.0.5
 - `@types/hast` 3.0.5
 - `@types/mdast` 4.0.4
 - `@types/ms` 2.1.0
 - `@types/nlcst` 2.0.3
-- `@types/node` 24.19.2
+- `@types/node` 26.6.12
 - `@types/sax` 1.2.7
 - `@types/unist` 2.0.11
 - `@types/unist` 3.0.3
@@ -1654,7 +1654,7 @@ defined by the Mozilla Public License, v. 2.0.
 Used by:
 
 - `common-ancestor-path` 2.0.0
-- `lru-cache` 11.5.3
+- `lru-cache` 11.6.0
 - `sax` 1.6.1
 
 ```
@@ -1719,7 +1719,7 @@ software or this license, under any kind of legal claim.***
 
 Used by:
 
-- `marked` 18.4.0
+- `marked` 18.4.1
 
 ```
 # License information
@@ -4317,7 +4317,7 @@ Repository: https://github.com/vitejs/vite
 
 Used by:
 
-- `sitemap` 9.0.1
+- `sitemap` 10.0.0
 
 ```
 (The MIT License)
@@ -4505,7 +4505,6 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - `longest-streak` 3.1.0
-- `stringify-entities` 4.0.4
 - `trim-lines` 3.0.1
 
 ```
@@ -4618,7 +4617,6 @@ Used by:
 - `is-alphanumerical` 2.0.1
 - `is-decimal` 2.0.1
 - `is-hexadecimal` 2.0.1
-- `mdast-util-to-hast` 13.2.1
 - `space-separated-tokens` 2.0.2
 - `unist-util-stringify-position` 4.0.0
 - `zwitch` 2.0.4
@@ -4811,6 +4809,7 @@ Used by:
 
 - `parse-entities` 4.0.2
 - `property-information` 7.2.0
+- `stringify-entities` 4.0.5
 
 ```
 (The MIT License)
@@ -4844,13 +4843,14 @@ Used by:
 - `bcp-47` 2.1.2
 - `decode-named-character-reference` 1.3.0
 - `hast-util-format` 1.1.0
-- `hast-util-select` 6.0.4
-- `hast-util-to-html` 9.0.6
-- `hast-util-to-text` 4.0.3
+- `hast-util-select` 6.0.5
+- `hast-util-to-html` 9.0.7
+- `hast-util-to-text` 4.0.5
 - `hastscript` 9.0.3
-- `mdast-util-directive` 3.2.0
+- `mdast-util-directive` 3.2.1
 - `mdast-util-from-markdown` 2.1.0
-- `mdast-util-to-markdown` 2.2.3
+- `mdast-util-to-hast` 13.2.2
+- `mdast-util-to-markdown` 2.2.6
 - `micromark` 4.0.3
 - `micromark-core-commonmark` 2.0.4
 - `micromark-extension-directive` 4.0.0
@@ -5998,7 +5998,7 @@ For more information, please see
 
 Used by:
 
-- `@babel/parser` 7.29.14
+- `@babel/parser` 7.29.19
 
 ```
 Copyright (C) 2012-2014 by various contributors (see AUTHORS)
@@ -6270,7 +6270,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- `@ctrl/tinycolor` 4.3.0
+- `@ctrl/tinycolor` 4.3.2
 
 ```
 Copyright (c) Scott Cooper <scttcper@gmail.com>
@@ -6806,9 +6806,9 @@ SOFTWARE.
 
 Used by:
 
-- `@babel/helper-string-parser` 7.29.14
-- `@babel/helper-validator-identifier` 7.29.7
-- `@babel/types` 7.29.14
+- `@babel/helper-string-parser` 7.29.17
+- `@babel/helper-validator-identifier` 7.29.17
+- `@babel/types` 7.29.18
 - `@oxc-project/runtime` 0.162.0
 
 ```
@@ -6870,7 +6870,7 @@ SOFTWARE.
 
 Used by:
 
-- `sisteransi` 2.0.0
+- `sisteransi` 2.0.1
 
 ```
 MIT License
@@ -6959,14 +6959,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- `@astrojs/internal-helpers` 0.13.2
+- `@astrojs/internal-helpers` 0.13.3
 - `@astrojs/internal-helpers` 0.14.0
-- `@astrojs/markdown-satteri` 0.4.9
+- `@astrojs/markdown-satteri` 0.4.10
 - `@astrojs/markdown-satteri` 0.5.0
-- `@astrojs/mdx` 8.1.5
+- `@astrojs/mdx` 8.2.0
 - `@astrojs/prism` 4.1.2
 - `@astrojs/runtime` 0.1.4
-- `@astrojs/sitemap` 3.7.4
+- `@astrojs/sitemap` 3.7.8
 - `@astrojs/telemetry` 3.4.2
 - `@astrojs/vite-plugin-astro` 0.1.6
 - `astro` 7.5.1
@@ -7105,13 +7105,13 @@ SOFTWARE.
 
 Used by:
 
-- `@expressive-code/core` 0.44.3
-- `@expressive-code/plugin-frames` 0.44.3
-- `@expressive-code/plugin-shiki` 0.44.3
-- `@expressive-code/plugin-text-markers` 0.44.3
-- `astro-expressive-code` 0.44.3
-- `expressive-code` 0.44.3
-- `rehype-expressive-code` 0.44.3
+- `@expressive-code/core` 0.44.4
+- `@expressive-code/plugin-frames` 0.44.4
+- `@expressive-code/plugin-shiki` 0.44.4
+- `@expressive-code/plugin-text-markers` 0.44.4
+- `astro-expressive-code` 0.44.4
+- `expressive-code` 0.44.4
+- `rehype-expressive-code` 0.44.4
 
 ```
 MIT License
@@ -7141,7 +7141,7 @@ SOFTWARE.
 
 Used by:
 
-- `@astrojs/starlight` 0.43.2
+- `@astrojs/starlight` 0.43.3
 
 ```
 MIT License
@@ -7172,7 +7172,7 @@ SOFTWARE.
 Used by:
 
 - `fnv1a-64` 0.1.2
-- `unifont` 1.0.3
+- `unifont` 1.1.0
 
 ```
 MIT License
@@ -7478,7 +7478,7 @@ SOFTWARE.
 
 Used by:
 
-- `fast-wrap-ansi` 0.2.2
+- `fast-wrap-ansi` 0.2.4
 
 ```
 MIT License
@@ -7822,8 +7822,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `undici` 8.12.4
-- `undici-types` 7.24.6
+- `undici` 8.14.1
+- `undici-types` 8.9.0
 
 ```
 MIT License
@@ -7861,36 +7861,6 @@ Used by:
 - `ufo` 1.6.4
 - `uncrypto` 0.1.3
 - `unstorage` 1.17.6
-
-```
-MIT License
-
-Copyright (c) Pooya Parsa <pooya@pi0.io>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### MIT License
-
-Used by:
-
-- `std-env` 4.3.0
 
 ```
 MIT License
@@ -8200,7 +8170,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `es-module-lexer` 3.0.5
+- `es-module-lexer` 3.0.6
 
 ```
 MIT License
@@ -8523,36 +8493,6 @@ SOFTWARE.
 
 Used by:
 
-- `arg` 5.0.2
-
-```
-The MIT License (MIT)
-
-Copyright (c) 2021 Vercel, Inc.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### The MIT License (MIT)
-
-Used by:
-
 - `fast-string-truncated-width` 3.0.3
 - `fast-string-width` 3.0.2
 
@@ -8677,7 +8617,7 @@ SOFTWARE.
 
 Used by:
 
-- `postcss` 8.5.34
+- `postcss` 8.5.35
 
 ```
 The MIT License (MIT)
