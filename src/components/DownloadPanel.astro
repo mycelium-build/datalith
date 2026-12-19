@@ -22,10 +22,7 @@ const platforms = [
         id: "macos",
         label: "macOS",
         extension: ".dmg",
-        archs: [
-            { id: "arm64", label: "Apple Silicon" },
-            { id: "x64", label: "Intel" },
-        ],
+        archs: [{ id: "arm64", label: "Apple Silicon" }],
         terminal: {
             label: "Homebrew",
             commands: {
@@ -146,7 +143,7 @@ const distributions = [
                     ))}
                 </div>
             </div>
-            <div class="field">
+            <div class="field" data-arch-field hidden>
                 <span class="field-label" id="download-arch-label">
                     Architecture
                 </span>
@@ -349,14 +346,20 @@ const distributions = [
             panel.querySelectorAll<HTMLElement>("[data-os]").forEach((button) => {
                 button.setAttribute("aria-pressed", String(button.dataset.os === state.os))
             })
+            const archs = platform().archs
+            const archField = panel.querySelector<HTMLElement>("[data-arch-field]")
+            if (archField) archField.hidden = archs.length <= 1
             const archToggle = panel.querySelector("[data-arch-toggle]")
             if (archToggle)
-                archToggle.innerHTML = platform()
-                    .archs.map(
-                        (arch) =>
-                            `<button type="button" data-arch="${arch.id}" aria-pressed="${arch.id === state.arch[state.os]}">${arch.label}</button>`,
-                    )
-                    .join("")
+                archToggle.innerHTML =
+                    archs.length > 1
+                        ? archs
+                              .map(
+                                  (arch) =>
+                                      `<button type="button" data-arch="${arch.id}" aria-pressed="${arch.id === state.arch[state.os]}">${arch.label}</button>`,
+                              )
+                              .join("")
+                        : ""
         }
 
         const renderDownloads = () => {
@@ -573,6 +576,10 @@ const distributions = [
     .field {
         display: grid;
         gap: 0.5rem;
+
+        &[hidden] {
+            display: none;
+        }
     }
 
     .field-label {

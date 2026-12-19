@@ -117,7 +117,6 @@ describe("archForAsset", () => {
 
     it("detects x64 assets across packaging conventions", () => {
         expect(archForAsset("datalith_0.1.0_x64-setup.exe")).toBe("x64")
-        expect(archForAsset("Datalith_0.1.0_x64.dmg")).toBe("x64")
         expect(archForAsset("datalith_0.1.0_x86_64.AppImage")).toBe("x64")
         expect(archForAsset("datalith_0.1.0.rc.5-1_amd64.deb")).toBe("x64")
         expect(archForAsset("datalith-0.1.0.rc.5-1.x86_64.rpm")).toBe("x64")
