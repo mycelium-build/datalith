@@ -57,13 +57,13 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
         "vitest": "5.1.2",
         "css-what": "^8.1.0",
-        "tar": "^8.0.2",
-        "glob": "^15.0.0",
+        "tar": "^8.1.12",
+        "glob": "^15.0.9",
         "@npmcli/arborist": {
-            "minimatch": "^11.0.10"
+            "minimatch": "^11.0.20"
         },
         "policygen": {
-            "i18next": "^27.0.0"
+            "i18next": "^27.2.16"
         }
     },
     "devEngines": {

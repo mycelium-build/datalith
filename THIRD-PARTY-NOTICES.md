@@ -775,7 +775,7 @@ edit it by hand.
 
 Used by:
 
-- `dompurify` 3.5.1
+- `dompurify` 3.5.2
 
 ```
 Apache License
@@ -1719,7 +1719,7 @@ software or this license, under any kind of legal claim.***
 
 Used by:
 
-- `marked` 18.4.1
+- `marked` 18.4.2
 
 ```
 # License information
@@ -6969,7 +6969,7 @@ Used by:
 - `@astrojs/sitemap` 3.7.8
 - `@astrojs/telemetry` 3.4.2
 - `@astrojs/vite-plugin-astro` 0.1.6
-- `astro` 7.5.1
+- `astro` 7.5.2
 
 ```
 MIT License
@@ -7353,6 +7353,7 @@ SOFTWARE.
 Used by:
 
 - `rolldown` 1.4.0
+- `rolldown` 1.5.1
 
 ```
 MIT License
@@ -7388,6 +7389,7 @@ Used by:
 
 - `@oxc-project/types` 0.161.0
 - `@oxc-project/types` 0.162.0
+- `@oxc-project/types` 0.163.0
 
 ```
 MIT License
@@ -8281,7 +8283,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Used by:
 
-- `i18next` 27.2.12
+- `i18next` 27.2.16
 
 ```
 The MIT License (MIT)
