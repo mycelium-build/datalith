@@ -1654,8 +1654,9 @@ defined by the Mozilla Public License, v. 2.0.
 Used by:
 
 - `common-ancestor-path` 2.0.0
-- `lru-cache` 11.6.0
+- `lru-cache` 11.6.4
 - `sax` 1.6.1
+- `sax` 1.8.1
 
 ```
 # Blue Oak Model License
@@ -5968,7 +5969,7 @@ For more information, please see
 
 Used by:
 
-- `@babel/parser` 7.29.19
+- `@babel/parser` 7.29.21
 
 ```
 Copyright (C) 2012-2014 by various contributors (see AUTHORS)
@@ -6375,7 +6376,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 Used by:
 
-- `magic-string` 1.4.5
+- `magic-string` 1.5.2
 
 ```
 Copyright 2018 Rich Harris
@@ -6776,9 +6777,9 @@ SOFTWARE.
 
 Used by:
 
-- `@babel/helper-string-parser` 7.29.17
-- `@babel/helper-validator-identifier` 7.29.17
-- `@babel/types` 7.29.18
+- `@babel/helper-string-parser` 7.29.20
+- `@babel/helper-validator-identifier` 7.29.20
+- `@babel/types` 7.29.20
 
 ```
 MIT License
@@ -6929,16 +6930,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 
 - `@astrojs/internal-helpers` 0.13.3
-- `@astrojs/internal-helpers` 0.14.0
+- `@astrojs/internal-helpers` 0.14.1
 - `@astrojs/markdown-satteri` 0.4.10
-- `@astrojs/markdown-satteri` 0.5.0
-- `@astrojs/mdx` 8.2.0
+- `@astrojs/markdown-satteri` 0.5.1
+- `@astrojs/mdx` 8.2.1
 - `@astrojs/prism` 4.1.2
-- `@astrojs/runtime` 0.1.4
+- `@astrojs/runtime` 0.1.5
 - `@astrojs/sitemap` 3.7.8
 - `@astrojs/telemetry` 3.4.2
-- `@astrojs/vite-plugin-astro` 0.1.6
-- `astro` 7.5.2
+- `@astrojs/vite-plugin-astro` 0.1.8
+- `astro` 7.5.3
 
 ```
 MIT License
@@ -7006,14 +7007,14 @@ SOFTWARE.
 
 Used by:
 
-- `@shikijs/core` 4.6.1
-- `@shikijs/engine-javascript` 4.6.1
-- `@shikijs/engine-oniguruma` 4.6.1
-- `@shikijs/langs` 4.6.1
-- `@shikijs/primitive` 4.6.1
-- `@shikijs/themes` 4.6.1
-- `@shikijs/types` 4.6.1
-- `shiki` 4.6.1
+- `@shikijs/core` 4.7.0
+- `@shikijs/engine-javascript` 4.7.0
+- `@shikijs/engine-oniguruma` 4.7.0
+- `@shikijs/langs` 4.7.0
+- `@shikijs/primitive` 4.7.0
+- `@shikijs/themes` 4.7.0
+- `@shikijs/types` 4.7.0
+- `shiki` 4.7.0
 
 ```
 MIT License
@@ -7110,7 +7111,7 @@ SOFTWARE.
 
 Used by:
 
-- `@astrojs/starlight` 0.43.3
+- `@astrojs/starlight` 0.43.4
 
 ```
 MIT License
@@ -7231,7 +7232,7 @@ SOFTWARE.
 
 Used by:
 
-- `tinyexec` 1.5.1
+- `tinyexec` 1.6.0
 
 ```
 MIT License
@@ -7321,7 +7322,6 @@ SOFTWARE.
 
 Used by:
 
-- `rolldown` 1.4.0
 - `rolldown` 1.5.1
 
 ```
@@ -7356,7 +7356,6 @@ The licenses of externally maintained libraries from which parts of the Software
 
 Used by:
 
-- `@oxc-project/types` 0.161.0
 - `@oxc-project/types` 0.163.0
 
 ```
@@ -7602,7 +7601,7 @@ SOFTWARE.
 
 Used by:
 
-- `tinyclip` 1.0.3
+- `tinyclip` 1.0.4
 - `tinyps` 0.5.2
 
 ```
