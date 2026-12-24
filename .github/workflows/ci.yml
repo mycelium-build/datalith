@@ -19,38 +19,6 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-    # Which checks have inputs that changed? Skipping happens at the job and step level, so that a
-    # required check that is skipped still counts as passed. See scripts/ci/changes.sh.
-    changes:
-        runs-on: ubuntu-latest
-        outputs:
-            code: ${{ steps.changes.outputs.code }}
-            licenses: ${{ steps.changes.outputs.licenses }}
-            policies: ${{ steps.changes.outputs.policies }}
-        steps:
-            - name: Check out repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  fetch-depth: 0
-                  persist-credentials: false
-
-            - name: Find the changed files
-              id: changes
-              env:
-                  EVENT: ${{ github.event_name }}
-                  BEFORE: ${{ github.event.before }}
-                  QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
-              run: |
-                  if [ "$EVENT" = pull_request ]; then
-                      # The checkout is the merge of the pull request into its base: parent 1 is the base.
-                      scripts/ci/changes.sh ci HEAD^1 HEAD
-                  elif [ "$EVENT" = merge_group ]; then
-                      # A merge queue group builds on the main it names.
-                      scripts/ci/changes.sh ci "$QUEUE_BASE" HEAD
-                  else
-                      scripts/ci/changes.sh ci "$BEFORE" HEAD
-                  fi
-
     # On main, skip the checks when the merge queue (or the pull request merged outside it) already verified this tree.
     reuse:
         if: github.event_name == 'push'
@@ -101,16 +69,38 @@ jobs:
               run: npm run fmt:check
 
     quality:
-        needs: [changes, reuse]
-        # Skipped only on an explicit answer: the tree was verified (main) or nothing tested changed.
-        # Pull requests (reuse is skipped), failed lookups and unknown bases run the full CI.
-        if: ${{ !cancelled() && needs.reuse.outputs.verified != 'true' && needs.changes.outputs.code != 'false' }}
+        needs: reuse
+        # Skipped only on an explicit answer: the tree was verified (main).
+        if: ${{ !cancelled() && needs.reuse.outputs.verified != 'true' }}
         runs-on: ubuntu-latest
         steps:
             - name: Check out repository
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+
+            # A step here rather than a job of its own: a second runner would only delay the checks.
+            # Only an explicit code=false skips them: a failure or an unknown base runs everything.
+            - name: Find the changed files
+              id: changes
+              continue-on-error: true
+              env:
+                  EVENT: ${{ github.event_name }}
+                  BEFORE: ${{ github.event.before }}
+                  QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
+              run: |
+                  if [ "$EVENT" = pull_request ]; then
+                      # The checkout is the merge of the pull request into its base: parent 1 is the base.
+                      scripts/ci/changes.sh ci HEAD^1 HEAD
+                  elif [ "$EVENT" = merge_group ]; then
+                      # A merge queue group builds on the main it names.
+                      scripts/ci/changes.sh ci "$QUEUE_BASE" HEAD
+                  else
+                      scripts/ci/changes.sh ci "$BEFORE" HEAD
+                  fi
 
             - name: Create datalith-bot token
+              if: steps.changes.outputs.code != 'false'
               id: app-token
               uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
               with:
@@ -121,15 +111,18 @@ jobs:
                   permission-contents: read
 
             - name: Set up Node.js
+              if: steps.changes.outputs.code != 'false'
               uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: 26
                   cache: npm
 
             - name: Install dependencies
+              if: steps.changes.outputs.code != 'false'
               run: npm ci
 
             - name: Generate site data
+              if: steps.changes.outputs.code != 'false'
               env:
                   RELEASE_REPOSITORY: mycelium-build/datalith-app
                   DATALITH_SOURCE_REF: main
@@ -138,15 +131,17 @@ jobs:
 
             # `npm run check` includes the formatting check (vp check), so it runs here too.
             - name: Check formatting, lint and types
+              if: steps.changes.outputs.code != 'false'
               run: npm run check
 
             - name: Run tests
+              if: steps.changes.outputs.code != 'false'
               run: npm test
 
             - name: Check license notices
-              if: needs.changes.outputs.licenses != 'false'
+              if: steps.changes.outputs.code != 'false' && steps.changes.outputs.licenses != 'false'
               run: npm run licenses:check
 
             - name: Check policy pages
-              if: needs.changes.outputs.policies != 'false'
+              if: steps.changes.outputs.code != 'false' && steps.changes.outputs.policies != 'false'
               run: npm run policies:check
