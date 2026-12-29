@@ -1864,7 +1864,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `@voidzero-dev/vite-plus-core` 8.4.4001
+- `@voidzero-dev/vite-plus-core` 8.4.5000
 
 ```
 # Vite-Plus core license
@@ -3152,7 +3152,7 @@ Repository: https://github.com/vitejs/vite
 > ## magic-string
 > License: MIT
 > By: Rich Harris
-> Repository: https://github.com/Rich-Harris/magic-string
+> Repository: https://github.com/made-in-common/magic-string
 >
 > > Copyright 2018 Rich Harris
 > >
@@ -5322,7 +5322,7 @@ third-party archives.
 
 Used by:
 
-- `tsrs` 7.1.0-rc.5
+- `tsrs` 7.1.0
 
 ```
 Apache License
@@ -6640,7 +6640,7 @@ Used by:
 - `am-i-vibing` 0.5.0
 - `pagefind` 1.6.0
 - `process-ancestry` 0.1.0
-- `yuku` 0.30.1
+- `yuku` 0.30.2
 
 ```
 MIT
