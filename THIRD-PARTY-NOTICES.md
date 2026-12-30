@@ -1654,7 +1654,7 @@ defined by the Mozilla Public License, v. 2.0.
 Used by:
 
 - `common-ancestor-path` 2.0.0
-- `lru-cache` 11.6.4
+- `lru-cache` 11.6.8
 - `sax` 1.6.1
 - `sax` 1.8.1
 
@@ -6376,7 +6376,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 Used by:
 
-- `magic-string` 1.5.2
+- `magic-string` 1.5.3
 
 ```
 Copyright 2018 Rich Harris
@@ -6568,7 +6568,7 @@ ISC
 
 Used by:
 
-- `@ungap/structured-clone` 1.4.0
+- `@ungap/structured-clone` 1.4.1
 
 ```
 ISC License
@@ -7007,14 +7007,14 @@ SOFTWARE.
 
 Used by:
 
-- `@shikijs/core` 4.7.0
-- `@shikijs/engine-javascript` 4.7.0
-- `@shikijs/engine-oniguruma` 4.7.0
-- `@shikijs/langs` 4.7.0
-- `@shikijs/primitive` 4.7.0
-- `@shikijs/themes` 4.7.0
-- `@shikijs/types` 4.7.0
-- `shiki` 4.7.0
+- `@shikijs/core` 4.8.2
+- `@shikijs/engine-javascript` 4.8.2
+- `@shikijs/engine-oniguruma` 4.8.2
+- `@shikijs/langs` 4.8.2
+- `@shikijs/primitive` 4.8.2
+- `@shikijs/themes` 4.8.2
+- `@shikijs/types` 4.8.2
+- `shiki` 4.8.2
 
 ```
 MIT License
@@ -8120,8 +8120,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- `@clack/core` 1.6.0
-- `@clack/prompts` 1.9.0
+- `@clack/core` 1.6.1
+- `@clack/prompts` 1.9.1
 
 ```
 MIT License
