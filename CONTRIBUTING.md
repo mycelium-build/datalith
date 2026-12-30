@@ -45,6 +45,22 @@ Before submitting a pull request, verify the result with:
 npm run licenses:check
 ```
 
+## Dependency Overrides
+
+The `css-select` entry in `overrides` (`package.json`) is temporary. `svgo` 4.1.0, which Astro uses, depends on `css-select` 6, which brings in `domutils` 3.2.2 and its six security advisories. The override forces `css-select` 7, which uses the fixed `domutils` 4, although `svgo` does not officially support it yet.
+
+Remove it once the installed `svgo` depends on `css-select` 7 or later. To check, run:
+
+```bash
+npm explain css-select
+```
+
+While the override is needed, the output says `(was "^6.0.0") from svgo`. To remove it:
+
+1. Delete the `css-select` line from `overrides` in `package.json`.
+2. Run `npm install`, then `npm run licenses:generate`.
+3. Check that `npm audit --omit=dev` reports no vulnerability on `domutils`.
+
 ## Development Setup
 
 ### Prerequisites
