@@ -1720,7 +1720,7 @@ software or this license, under any kind of legal claim.***
 
 Used by:
 
-- `marked` 18.4.2
+- `marked` 18.4.4
 
 ```
 # License information
@@ -8250,7 +8250,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Used by:
 
-- `i18next` 27.2.16
+- `i18next` 27.2.17
 
 ```
 The MIT License (MIT)
