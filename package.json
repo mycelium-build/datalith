@@ -51,7 +51,7 @@
         "stylelint-config-standard": "^41.0.0",
         "typescript": "^6.0.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
-        "vite-plus": "1.11.1"
+        "vite-plus": "1.12.0"
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
