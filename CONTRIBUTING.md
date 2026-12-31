@@ -47,19 +47,40 @@ npm run licenses:check
 
 ## Dependency Overrides
 
-The `css-select` entry in `overrides` (`package.json`) is temporary. `svgo` 4.1.0, which Astro uses, depends on `css-select` 6, which brings in `domutils` 3.2.2 and its six security advisories. The override forces `css-select` 7, which uses the fixed `domutils` 4, although `svgo` does not officially support it yet.
+The `overrides` in `package.json` force the version of packages that other packages bring in. They are temporary:
 
-Remove it once the installed `svgo` depends on `css-select` 7 or later. To check, run:
+| Override                          | Why it is there                                                                                                                                     | Remove it once                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `css-select`                      | `svgo` asks for version 6, which brings in a vulnerable `domutils` (fixed in 4.1.0). `svgo` does not officially support version 7 yet.              | `svgo` asks for 7 or later                                  |
+| `css-what`                        | `svgo` asks for version 7, which is vulnerable (fixed in 8.1.0).                                                                                    | `svgo` asks for 8.1.0 or later                              |
+| `tar`                             | `pacote` asks for version 7, which is vulnerable (fixed in 8.2.1).                                                                                  | `pacote` asks for 8.2.1 or later                            |
+| `glob`                            | `generate-license-file` asks for version 13 and several npm packages for version 14. Both are vulnerable (fixed in 15.0.14).                        | all of them ask for 15.0.14 or later                        |
+| `minimatch` in `@npmcli/arborist` | `@npmcli/arborist` asks for version 10, which is vulnerable (fixed in 11.0.8).                                                                      | `@npmcli/arborist` asks for 11.0.8 or later                 |
+| `i18next` in `policygen`          | `policygen` asks for version 25, which is vulnerable (fixed in 26.3.4).                                                                             | `policygen` asks for 26.3.4 or later                        |
+| `vite`                            | Without it, npm installs two versions of Vite when `vite-plus` is updated alone, or when `astro` asks for a newer Vite than the one in `vite-plus`. | `vite-plus` is gone, or no longer asks for an exact version |
+| `vitest`                          | Without it, `npm install` fails with `ERESOLVE` when a `vite-plus` update changes its `vitest` version.                                             | `vite-plus` is gone, or the trial below passes              |
+
+To see whether an override is still needed, run `npm explain` on the forced package:
 
 ```bash
-npm explain css-select
+npm explain glob
 ```
 
-While the override is needed, the output says `(was "^6.0.0") from svgo`. To remove it:
+It prints lines like `overridden glob@"^15.0.16" (was "^13.0.0") from generate-license-file@4.2.5`: the version after `was` is the one that package asks for. For `vite` and `vitest`, run `npm view vite-plus dependencies.vite dependencies.vitest` instead.
 
-1. Delete the `css-select` line from `overrides` in `package.json`.
-2. Run `npm install`, then `npm run licenses:generate`.
-3. Check that `npm audit --omit=dev` reports no vulnerability on `domutils`.
+To remove an override:
+
+1. Delete its entry from `overrides`.
+2. Run `npm install`, then `npm run licenses:generate`. If `npm run policies:check` fails, also run `npm run policies:generate`.
+3. Run `npm audit`, `npm run check` and `npm test`. If `npm audit` reports a vulnerability, the override is still needed: new advisories can raise the versions above.
+
+`vite` has the same value in `devDependencies` and in `overrides`. Change both together, or npm fails with `EOVERRIDE`.
+
+To try `vitest` without its override, work in a copy of the repository:
+
+1. Delete the `vitest` override and `package-lock.json`. Set `vite-plus` to `1.8.0`, which uses another `vitest`, and both `vite` entries to the version printed by `npm view vite-plus@1.8.0 dependencies.vite`.
+2. Run `npm install --package-lock-only`.
+3. Restore the versions of `vite-plus` and `vite`, and run the same command again. If it fails with `ERESOLVE`, the override is still needed.
 
 ## Development Setup
 
